@@ -1,0 +1,75 @@
+<div class="container">
+    <h2>Contact Page:</h2>
+    <form id="contactForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Name" required>
+
+        <label for="number">Number:</label>
+        <input type="number" id="number" placeholder="Number" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Email" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Password" required>
+
+        <label for="passwordsame">Confirm Password:</label>
+        <input type="password" id="passwordsame" placeholder="Confirm Password" required>
+
+        <button type="submit" id="btn">Submit</button>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault(); // Prevents the default form submission
+
+        const name = document.getElementById("name").value;
+        const number = document.getElementById("number").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const passwordsame = document.getElementById("passwordsame").value;
+
+        // Simple validation
+        if (!validateNumber(number)) {
+            alert("Please enter a valid number.");
+            return;
+        }
+
+        if (!validateEmail(email)) {
+            alert("Please enter a valid email.");
+            return;
+        }
+
+        if (!validatePassword(password)) {
+            alert("Password must be at least 8 characters long.");
+            return;
+        }
+
+        if (!validatePasswordMatch(password, passwordsame)) {
+            alert("Passwords do not match.");
+            return;
+        }
+
+        alert("Form submitted successfully!");
+    });
+
+    function validateEmail(email) {
+        const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+        return emailPattern.test(email);
+    }
+
+    function validatePassword(password) {
+        return password.length >= 8;
+    }
+
+    function validatePasswordMatch(password, passwordsame) {
+        return password === passwordsame;
+    }
+
+    function validateNumber(number) {
+        return !isNaN(number) && number.length > 0;
+    }
+</script>

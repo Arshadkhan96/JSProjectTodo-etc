@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1><u>Marks Calculator</u></h1>
+
+    <br><br>
+
+    <input type="number" name="" id="maths" placeholder="Maths">
+    <input type="number" name="" id="eng" placeholder="English">
+    <input type="number" name="" id="hindi" placeholder="hindi">
+    <input type="number" name="" id="sci" placeholder="science">
+    <br><br>
+    <input type="number" name="" id="social" placeholder="Social Science">
+
+    <br><br>
+
+    <center><button id="submit" onclick="showperc()">calculate</button></center>
+    <h1 id="res"></h1>
+
+
+    <script>
+
+        let sub =document.getElementById("submit");
+        
+        print=()=>{
+            showperc(res)
+        }
+        sub.addEventListener("click",print)
+
+let showperc=(callback)=>{
+    let a = parseFloat(document.getElementById("maths").value);
+    let b = parseFloat(document.getElementById("eng").value);
+    let c = parseFloat(document.getElementById("hindi").value);
+    let d = parseFloat(document.getElementById("sci").value);
+    let e = parseFloat(document.getElementById("social").value);
+    let sum = a+b+c+d+e;
+    let per = parseFloat((sum/500)*100);
+    callback(per)
+}
+
+let res=(per)=>{
+    let result = document.getElementById("res");
+    result.innerHTML = "Percentage is " + per + "%";
+}
+
+    </script>
+</body>
+</html>

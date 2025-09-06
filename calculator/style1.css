@@ -1,0 +1,88 @@
+input[type=button]{
+    padding: 20px 40px;
+    margin: 6px;
+}
+input[type=button]{
+    border: none;
+}
+input[type=button]:hover{
+    background-color: black;
+    color: white;
+    border-radius: 5px;
+}
+body h1{
+    position: relative;
+    font-size: 3rem;
+    /* letter-spacing: 0px;   */
+    color: orangered;
+    text-transform: uppercase;
+    text-align: center;
+    -webkit-box-reflect:below 1px linear-gradient(transparent,
+    orangered);
+    outline: none;
+    /* animation: animate 5s linear infinite; */
+}
+
+input[type=text]{
+    padding: 15px 30px;
+    font-size:large;
+    outline: none;
+    border:  color transparent;
+}
+input[type=text]:hover{
+    border-color:  orangered;
+}
+#btnMulti{
+    color: orangered;
+    border: none;
+}
+#btnMulti:hover{
+    background-color: orangered;
+    color: whitesmoke;
+    border-radius: 5px;
+}
+#btnSub{
+    color: orangered;
+    border: none;
+}
+#btnEqual:hover{
+    background-color: orangered;
+    color: whitesmoke;
+   border-radius: 5px; 
+}
+#btnEqual{
+    color: orangered;
+}
+#btnSub:hover{
+    background-color: orangered;
+    color: white;
+    border-radius: 5px;
+}
+#btnAdd{
+    border: none;
+    color: orangered;
+}
+#btnAdd:hover{
+    background-color: orangered;
+    color: white;
+    border-radius: 5px;
+}
+#btnDivide{
+    color: orangered;
+    border: none;
+}
+#btnDivide:hover{
+    background-color: orangered;
+    color: white;
+    border-radius: 5px;
+}
+#clearAll{
+    color: orangered;
+    border: none;
+    font-size: large;
+}
+#clearAll:hover{
+    background-color: orangered;
+    color: white;
+    border-radius: 5px;
+}

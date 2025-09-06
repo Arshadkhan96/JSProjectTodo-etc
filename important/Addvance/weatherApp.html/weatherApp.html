@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <style>
+        /* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    /* background-color: #f0f0f0; */
+    background-image: url(https://media.istockphoto.com/id/1007768414/photo/blue-sky-with-bright-sun-and-clouds.webp?b=1&s=170667a&w=0&k=20&c=rHd7W8nOPEdKEnuMgpSnfC2OC9B_rwMe1HS7k_d-ORc=);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: transparent;
+    padding: 30px 50px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.search {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 200px;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #007BFF;
+    color: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.weather-info { 
+    margin-top: 20px;
+}
+
+.weather-info div {
+     margin: 5px 0; 
+}
+.weather-info{
+    display: flex;
+    justify-content: space-between;
+}
+
+
+
+    </style>
+    
+    <div class="container">
+        <h1>Weather App</h1>
+        <div class="search">
+            <input type="text" id="input" placeholder="Enter city name">
+            <button id="btn">Search</button>
+            <p>City</p>
+            <p id="city" style="background-color: #ccc; color: rebeccapurple;" ></p>
+        </div>
+        <div class="weather-info" >
+            <!-- Weather data will be inserted here -->
+            <div class="box1">
+            <!-- <p></p> -->
+            <h2>Weather<i class ="fa-solid fa-cloud-sun-rain"></i></h2>
+            <h5 id="base"></h5>
+            <h2>temperatur <i class="fa-solid fa-temperature-high"></i></h2>
+            <h5 id="temp"></h5>
+            <h2>timezone<i class="fa-solid fa-hourglass-end"></i> <h6 id="time"></h6></h2>
+    </div>  
+    <div class="box2">
+        <h2>Humidity
+        <h4 id="humi"></h4>
+
+        </h2>
+        <h2>Wind-speed<i class="fa-solid fa-gauge"></i></h2>
+        <h3 id="speed"></h3>
+        <h2>Wind-Deg<i class="fa-solid fa-thermometer"></i></h2>
+        <p id="deg"></p>
+    </div>
+    </div>
+
+    
+    <script>
+        
+        const input = document.getElementById("input")
+        const btn = document.getElementById("btn")
+        const h5 = document.getElementById("base")
+        const temp = document.getElementById("temp")
+        const h6 = document.getElementById("time")
+        const h4 = document.getElementById("humi")
+        const h3 = document.getElementById("speed")
+        const p = document.getElementById("deg")
+        const city = document.getElementById("city") 
+        
+        btn.addEventListener("click",async()=>{
+            try{
+                
+            if (input.value =='') {
+                alert('Please enter a city name');
+                return;
+            } 
+            let Response = await fetch("https://api.openweathermap.org/data/2.5/weather?q="+input.value+"&appid=ff092519bc84a7badf9349529e5ce1d5")
+            const data = await Response.json()
+
+                h5.innerText =" visibility:"+data.visibility;  
+                temp.innerText ="temperatur:"+ data.main.temp;
+                h6.innerText = "timezone:"+data.timezone; 
+                h4.innerText = "humidity:"+data.main.humidity ;
+                h3.innerText = "speed:"+data.wind.speed;  
+                p.innerText  ="Degree"+data.wind.deg;
+                city.innerHTML = input.value;
+            }    
+            
+            catch(error){
+                ("your entered wrong city")
+        }
+    })
+
+    </script>
+</body>
+</html>
